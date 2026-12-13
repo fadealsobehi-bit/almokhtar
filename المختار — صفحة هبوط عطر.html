@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المختار — عطر رجالي | حضور يسبقك وثبات يدوم</title>
+  <meta name="claude:search" content="Arabic right-to-left landing page for a men's perfume called Al-Mukhtar. Dark charcoal theme with antique gold capsule buttons, glass cards, a CSS-drawn perfume bottle, four feature cards, three numbered usage steps, an order form that totals quantity times 28 dinars and shows an instant confirmation, and a FAQ accordion. A single-file product sales page.">
+  <meta name="description" content="عطر المختار الرجالي: ثبات يدوم طوال اليوم، رائحة متزنة، وتغليف فاخر مناسب للإهداء. السعر 28 ديناراً، شحن خلال 24 ساعة، والدفع عند التسليم.">
+  <meta name="theme-color" content="#0B0F19">
+  <meta property="og:title" content="المختار — حضور يسبقك وثبات يدوم">
+  <meta property="og:description" content="عطر رجالي بسعر 28 ديناراً. شحن خلال 24 ساعة والدفع عند التسليم.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Cpath d='M32 12l4 8h-8z' fill='%23B8892E'/%3E%3Crect x='20' y='22' width='24' height='30' rx='6' fill='none' stroke='%23B8892E' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===================== الهوية ===================== */
+    :root{
+      --bg:#0B0F19;               /* الأسود الفحمي العميق */
+      --bg-2:#111827;
+      --card:rgba(17,24,39,.78);  /* خلفية البطاقات الزجاجية */
+      --gold-1:#D9B35F;
+      --gold:#B8892E;             /* الذهبي المعتّق */
+      --gold-3:#8F671B;
+      --cream:#F5E6C4;            /* العاجي الذهبي */
+      --ivory:#F9F7F2;            /* النص الأساسي */
+      --muted:#9CA3AF;            /* النص الثانوي */
+      --line:rgba(184,137,46,.22);
+      --line-hi:rgba(184,137,46,.5);
+      --line-soft:rgba(255,255,255,.08);
+      --radius:14px;
+      --header-h:75px;
+      --ease:cubic-bezier(.22,.61,.36,1);
+      --container:1180px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+    body{
+      margin:0;font-family:"Cairo",system-ui,sans-serif;font-weight:400;line-height:1.8;
+      color:var(--ivory);background:var(--bg);
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+    }
+    /* شبكة هندسية خافتة + إضاءة ذهبية ناعمة */
+    body::before{
+      content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background:
+        radial-gradient(900px 520px at 50% -8%, rgba(184,137,46,.16), transparent 62%),
+        radial-gradient(700px 500px at 100% 100%, rgba(184,137,46,.06), transparent 60%),
+        linear-gradient(180deg,var(--bg) 0%, var(--bg-2) 50%, var(--bg) 100%);
+    }
+    body::after{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background-image:
+        linear-gradient(rgba(245,230,196,.028) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(245,230,196,.028) 1px,transparent 1px);
+      background-size:48px 48px;
+      -webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 35%,transparent 85%);
+              mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 35%,transparent 85%);
+    }
+    img,svg{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit;color:inherit}
+    .container{width:min(100% - 40px,var(--container));margin-inline:auto}
+    :focus-visible{outline:2px solid var(--gold-1);outline-offset:3px;border-radius:8px}
+
+    /* عناوين بتدرّج من الأبيض إلى العاجي الذهبي */
+    .grad{
+      background:linear-gradient(180deg,#FFFFFF 10%,var(--cream) 95%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .gold-text{
+      background:linear-gradient(180deg,var(--gold-1),var(--gold));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+
+    /* ===================== الأزرار ===================== */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;
+      font-weight:800;font-size:1rem;white-space:nowrap;
+      transition:transform .2s var(--ease), box-shadow .25s var(--ease), filter .25s var(--ease);
+    }
+    .btn:active{transform:scale(.97)}
+    .btn svg{width:18px;height:18px}
+    .btn-gold{
+      color:#1A1206;
+      background:linear-gradient(180deg,var(--gold-1) 0%,var(--gold) 55%,var(--gold-3) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,244,214,.65),      /* إضاءة علوية رفيعة */
+        inset 0 -1px 0 rgba(0,0,0,.18),
+        0 8px 26px -8px rgba(184,137,46,.65);     /* توهّج ذهبي */
+    }
+    .btn-gold:hover{filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,244,214,.7),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 34px -8px rgba(184,137,46,.85)}
+    .btn-sm{min-height:44px;padding:0 22px;font-size:.95rem}
+    .btn-outline{background:transparent;color:var(--ivory);border:1px solid var(--line-hi)}
+    .btn-outline:hover{background:rgba(184,137,46,.08)}
+
+    /* ===================== الشريط العلوي ===================== */
+    .header{
+      position:sticky;top:0;z-index:50;height:var(--header-h);
+      background:rgba(11,15,25,.72);
+      -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+      border-bottom:1px solid transparent;transition:border-color .3s, background-color .3s;
+    }
+    .header.scrolled{background:rgba(11,15,25,.86);border-bottom-color:var(--line)}
+    .header .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;flex:none}
+    .brand-mark{width:40px;height:40px;flex:none}
+    .brand-name{display:block;font-weight:800;font-size:1.3rem;line-height:1.1}
+    .brand-tag{display:block;font-size:.66rem;font-weight:700;letter-spacing:.28em;color:var(--gold);direction:ltr;text-align:right;line-height:1.4}
+    .nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+    .nav-links a{
+      position:relative;display:block;padding:8px 14px;border-radius:999px;
+      color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s;
+    }
+    .nav-links a:hover,.nav-links a.active{color:var(--ivory)}
+    .nav-links a::after{
+      content:"";position:absolute;inset-inline:14px;bottom:2px;height:2px;border-radius:2px;
+      background:linear-gradient(90deg,var(--gold-3),var(--gold-1),var(--gold-3));
+      transform:scaleX(0);transition:transform .3s var(--ease);
+    }
+    .nav-links a.active::after{transform:scaleX(1)}
+
+    /* ===================== البطاقة الزجاجية ===================== */
+    .glass{
+      background:var(--card);
+      -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+      border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:inset 0 1px 0 rgba(245,230,196,.05);
+      transition:border-color .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+    }
+    .glass.hoverable:hover,.glass.is-open{
+      border-color:var(--line-hi);
+      box-shadow:inset 0 0 0 1px rgba(184,137,46,.08), inset 0 0 28px rgba(184,137,46,.10), inset 0 1px 0 rgba(245,230,196,.08);
+    }
+    @media (hover:hover){.glass.hoverable:hover{transform:translateY(-3px)}}
+
+    /* ===================== Hero ===================== */
+    .hero{padding:clamp(56px,9vw,104px) 0 clamp(56px,8vw,96px);text-align:center}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+      font-size:.88rem;font-weight:600;color:var(--cream);
+      background:rgba(184,137,46,.08);border:1px solid var(--line);
+    }
+    .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-1);box-shadow:0 0 0 4px rgba(184,137,46,.18)}
+    .hero h1{margin:22px auto 0;max-width:900px;font-weight:800;line-height:1.22;font-size:clamp(2.3rem,6.4vw,4.6rem)}
+    .hero h1 .brandword{display:block}
+    .hero h1 .sep{display:none}
+    .hero-lead{max-width:600px;margin:20px auto 0;color:var(--muted);font-size:clamp(1rem,1.7vw,1.18rem)}
+    .hero-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:32px}
+    .price-tag{
+      display:inline-flex;align-items:baseline;gap:8px;padding:6px 20px;min-height:52px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(17,24,39,.6);
+    }
+    .price-tag b{font-size:1.75rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.6}
+    .price-tag span{color:var(--muted);font-weight:600}
+
+    .hero-visual{position:relative;margin:52px auto 0;width:min(100%,460px);aspect-ratio:1/1}
+    .hero-visual .ring{position:absolute;inset:4%;border-radius:50%;border:1px dashed rgba(184,137,46,.26);animation:spin 70s linear infinite}
+    .hero-visual .ring.r2{inset:15%;border-style:solid;border-color:rgba(184,137,46,.13);animation-duration:100s;animation-direction:reverse}
+    .hero-visual .glow{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle,rgba(184,137,46,.32),transparent 66%);filter:blur(12px)}
+    .hero-visual .bottle{position:absolute;inset:0;margin:auto;height:86%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    /* ===================== الأقسام ===================== */
+    .section{padding:clamp(72px,10vw,120px) 0}
+    .section + .section{border-top:1px solid var(--line-soft)}
+    .section-head{text-align:center;max-width:660px;margin:0 auto clamp(36px,5vw,56px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--gold-1);margin-bottom:10px}
+    .eyebrow::before,.eyebrow::after{content:"";width:18px;height:1px;background:var(--gold)}
+    .section-head h2{margin:0;font-weight:800;font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.3}
+    .section-head p{margin:12px 0 0;color:var(--muted);font-size:1.05rem}
+
+    /* المزايا: 4 بطاقات */
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .feature{padding:26px 22px 28px}
+    .icon-tile{
+      width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;
+      color:var(--gold-1);background:rgba(184,137,46,.08);border:1px solid var(--line);
+      box-shadow:inset 0 0 16px rgba(184,137,46,.12);
+    }
+    .icon-tile svg{width:26px;height:26px}
+    .feature h3{margin:0 0 8px;font-size:1.18rem;font-weight:700;color:var(--ivory)}
+    .feature p{margin:0;color:var(--muted);font-size:.97rem}
+
+    /* طريقة الاستخدام: خط زمني أفقي */
+    .timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;margin:0;padding:0}
+    .timeline::before{
+      content:"";position:absolute;top:34px;inset-inline:16.66%;height:1px;
+      background:linear-gradient(90deg,transparent,var(--line-hi),var(--line-hi),transparent);
+    }
+    .tl-item{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .tl-num{
+      position:relative;z-index:1;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+      background:var(--bg-2);border:1px solid var(--line-hi);
+      box-shadow:inset 0 0 20px rgba(184,137,46,.16), 0 0 0 6px var(--bg);
+      font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums;
+    }
+    .tl-card{margin-top:22px;padding:24px 22px;width:100%;flex:1}
+    .tl-card h3{margin:0 0 8px;font-size:1.15rem;font-weight:700}
+    .tl-card p{margin:0;color:var(--muted);font-size:.96rem}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+    .chip{font-size:.78rem;font-weight:700;color:var(--cream);padding:3px 12px;border-radius:999px;background:rgba(184,137,46,.10);border:1px solid var(--line)}
+
+    /* ===================== الطلب والسعر ===================== */
+    .order-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:22px;align-items:start}
+    .price-card{position:sticky;top:calc(var(--header-h) + 20px);padding:28px}
+    .price-box{
+      border-radius:12px;padding:22px;text-align:center;
+      border:1px dashed var(--line-hi);
+      background:repeating-linear-gradient(135deg,rgba(184,137,46,.06) 0 10px,transparent 10px 20px),rgba(11,15,25,.5);
+    }
+    .price-box small{color:var(--muted);font-weight:600}
+    .price-box .amount{display:flex;align-items:baseline;justify-content:center;gap:8px}
+    .price-box .amount b{font-size:3.4rem;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+    .price-box .amount span{font-weight:700;color:var(--cream)}
+    .perks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+    .perks li{display:flex;align-items:center;gap:12px;font-weight:600}
+    .perks li i{
+      flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+      color:var(--gold-1);border:1px solid var(--line);background:rgba(184,137,46,.08);
+    }
+    .perks li i svg{width:19px;height:19px}
+    .mini{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft)}
+    .mini svg{width:44px;height:auto;flex:none}
+    .mini b{display:block;font-weight:800}
+    .mini span{font-size:.88rem;color:var(--muted)}
+
+    .form-card{padding:clamp(22px,3.5vw,34px)}
+    .form-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+    .form-head .icon-tile{margin:0;width:50px;height:50px}
+    .form-head h3{margin:0;font-size:1.35rem;font-weight:800}
+    .form-head p{margin:0;color:var(--muted);font-size:.92rem}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .field{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .field.full{grid-column:1/-1}
+    .field label{font-weight:700;font-size:.95rem}
+    .field label .req{color:var(--gold-1)}
+    .control{
+      position:relative;display:flex;align-items:center;
+      background:rgba(11,15,25,.6);border:1px solid rgba(255,255,255,.1);border-radius:12px;
+      transition:border-color .2s, box-shadow .2s;
+    }
+    .control:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,137,46,.16)}
+    .control > svg{position:absolute;inset-inline-start:15px;width:18px;height:18px;color:#6B7280;pointer-events:none}
+    .control.ta > svg{top:16px}
+    .control input,.control textarea{
+      width:100%;background:transparent;border:0;outline:0;color:var(--ivory);
+      padding:14px 16px;padding-inline-start:44px;font-size:1rem;min-height:52px;
+    }
+    .control textarea{resize:vertical;min-height:96px;line-height:1.6}
+    .control input::placeholder,.control textarea::placeholder{color:#6B7280}
+    .control input[type="tel"]{direction:ltr;text-align:right}
+    .hint{font-size:.8rem;color:#6B7280}
+    .error{display:none;font-size:.82rem;font-weight:600;color:#F1A99A}
+    .field.invalid .control{border-color:#D9826D;box-shadow:0 0 0 4px rgba(217,130,109,.14)}
+    .field.invalid .error{display:block}
+    .field.invalid .hint{display:none}
+
+    .qty{justify-content:space-between;padding:5px}
+    .qty button{
+      width:42px;height:42px;flex:none;border:0;border-radius:9px;cursor:pointer;display:grid;place-items:center;
+      background:rgba(184,137,46,.12);color:var(--cream);font-size:1.3rem;font-weight:700;
+      transition:background-color .2s, transform .15s;
+    }
+    .qty button:hover{background:rgba(184,137,46,.24)}
+    .qty button:active{transform:scale(.92)}
+    .qty button:disabled{opacity:.35;cursor:not-allowed}
+    .qty input{padding:0;min-height:42px;text-align:center;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+    .qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .unit{min-height:52px;padding-inline:16px;justify-content:space-between;gap:10px}
+    .unit span{color:var(--muted);font-weight:600}
+    .unit b{font-weight:800}
+
+    .total-row{
+      grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:16px 18px;border-radius:12px;border:1px solid var(--line-hi);
+      background:linear-gradient(90deg,rgba(184,137,46,.12),rgba(184,137,46,.04));
+      box-shadow:inset 0 0 24px rgba(184,137,46,.08);
+    }
+    .total-row .lbl{font-weight:700}
+    .total-row .lbl small{display:block;color:var(--muted);font-size:.82rem;font-weight:600}
+    .total-row .val{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;transition:transform .25s var(--ease)}
+    .total-row .val.bump{transform:scale(1.08)}
+    .submit-row{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+    .submit-row .btn{width:100%;min-height:56px;font-size:1.08rem}
+    .submit-row .note{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.86rem;color:var(--muted);text-align:center}
+    .submit-row .note svg{width:16px;height:16px;color:var(--gold-1);flex:none}
+
+    /* رسالة التأكيد */
+    .success{display:none;text-align:center;padding:10px 0 4px}
+    .success.show{display:block;animation:rise .5s var(--ease)}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .success-badge{
+      width:78px;height:78px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+      color:var(--gold-1);border:1px solid var(--line-hi);background:rgba(184,137,46,.10);
+      box-shadow:inset 0 0 24px rgba(184,137,46,.2);
+    }
+    .success-badge svg{width:36px;height:36px}
+    .success-badge path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .15s var(--ease) forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    .success h3{margin:0;font-size:1.55rem;font-weight:800}
+    .success > p{margin:8px auto 22px;max-width:440px;color:var(--muted)}
+    .summary{list-style:none;margin:0 auto 22px;padding:0;max-width:460px;text-align:start;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .summary li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:.95rem}
+    .summary li + li{border-top:1px solid var(--line-soft)}
+    .summary li span{color:var(--muted);flex:none}
+    .summary li b{font-weight:700;text-align:left;word-break:break-word}
+    .summary li.total b{color:var(--gold-1);font-size:1.1rem}
+
+    /* ===================== الأسئلة الشائعة ===================== */
+    .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+    .faq-item{overflow:hidden}
+    .faq-q{
+      width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:20px 22px;background:none;border:0;cursor:pointer;text-align:start;
+      font-weight:700;font-size:1.06rem;color:var(--ivory);
+    }
+    .faq-icon{
+      position:relative;flex:none;width:32px;height:32px;border-radius:50%;
+      border:1px solid var(--line-hi);background:rgba(184,137,46,.08);
+      transition:transform .35s var(--ease), background-color .3s;
+    }
+    .faq-icon::before,.faq-icon::after{
+      content:"";position:absolute;top:50%;left:50%;width:12px;height:1.8px;border-radius:2px;
+      background:var(--gold-1);transform:translate(-50%,-50%);transition:transform .35s var(--ease);
+    }
+    .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+    .faq-item.is-open .faq-icon{background:rgba(184,137,46,.18)}
+    .faq-item.is-open .faq-icon::after{transform:translate(-50%,-50%) rotate(0deg)}   /* + يتحول إلى − */
+    .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+    .faq-item.is-open .faq-a{grid-template-rows:1fr}
+    .faq-a > div{overflow:hidden}
+    .faq-a p{margin:0;padding:0 22px 22px;color:var(--muted)}
+
+    /* ===================== التذييل ===================== */
+    .footer{border-top:1px solid var(--line);background:rgba(11,15,25,.9);padding:26px 0}
+    .footer .container{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .footer .brand-name{font-size:1.1rem}
+    .footer p{margin:0;color:var(--muted);font-size:.9rem}
+
+    /* شريط طلب سفلي على الموبايل */
+    .mobile-bar{
+      position:fixed;inset-inline:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;
+      padding:9px;padding-inline-start:18px;border-radius:999px;
+      background:rgba(17,24,39,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      border:1px solid var(--line);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);
+      transform:translateY(150%);transition:transform .35s var(--ease);
+    }
+    .mobile-bar.show{transform:none}
+    .mobile-bar b{font-size:1.15rem;font-weight:800}
+    .mobile-bar small{display:block;font-size:.78rem;color:var(--muted);line-height:1.2}
+
+    /* ظهور تدريجي عند التمرير */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* ===================== التجاوب ===================== */
+    @media (max-width:1060px){
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:980px){
+      .nav-links{display:none}
+      .order-grid{grid-template-columns:1fr}
+      .price-card{position:static}
+    }
+    @media (max-width:760px){
+      .timeline{grid-template-columns:1fr;gap:14px}
+      .timeline::before{top:34px;bottom:34px;inset-inline:auto;inset-inline-start:33px;width:1px;height:auto;background:linear-gradient(180deg,var(--line-hi),var(--line-hi))}
+      .tl-item{flex-direction:row;align-items:flex-start;gap:16px;text-align:start}
+      .tl-card{margin-top:0}
+      .chips{justify-content:flex-start}
+    }
+    @media (max-width:640px){
+      :root{--header-h:66px}
+      .container{width:min(100% - 32px,var(--container))}
+      .brand-mark{width:36px;height:36px}
+      .brand-name{font-size:1.15rem}
+      .features{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      .hero-visual{width:min(100%,330px);margin-top:40px}
+      .footer{padding-bottom:96px}
+      .footer .container{justify-content:center;text-align:center}
+      .mobile-bar{display:flex}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- تدرّجات SVG مشتركة -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#D9B35F"/><stop offset=".55" stop-color="#B8892E"/><stop offset="1" stop-color="#8F671B"/>
+      </linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#070A12"/><stop offset=".22" stop-color="#1F2937"/><stop offset=".5" stop-color="#0B0F19"/><stop offset=".82" stop-color="#1F2937"/><stop offset="1" stop-color="#070A12"/>
+      </linearGradient>
+      <linearGradient id="gShine" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <symbol id="logo" viewBox="0 0 40 40">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#0B0F19" stroke="url(#gGold)" stroke-width="1.5"/>
+        <path d="M20 7l3.2 6h-6.4z" fill="url(#gGold)"/>
+        <rect x="17.5" y="13" width="5" height="3" rx="1" fill="url(#gGold)"/>
+        <rect x="11.5" y="16.5" width="17" height="17" rx="4.5" fill="none" stroke="url(#gGold)" stroke-width="1.8"/>
+        <path d="M16 25.5h8" stroke="url(#gGold)" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================== الشريط العلوي ===================== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#top" class="brand" aria-label="المختار — الرئيسية">
+        <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+        <span>
+          <span class="brand-name grad">المختار</span>
+          <span class="brand-tag">AL-MUKHTAR</span>
+        </span>
+      </a>
+      <nav aria-label="أقسام الصفحة">
+        <ul class="nav-links">
+          <li><a href="#why" data-spy>لماذا المختار</a></li>
+          <li><a href="#usage" data-spy>طريقة الاستخدام</a></li>
+          <li><a href="#order" data-spy>اطلب الآن</a></li>
+          <li><a href="#faq" data-spy>الأسئلة الشائعة</a></li>
+        </ul>
+      </nav>
+      <a href="#order" class="btn btn-gold btn-sm">اطلب الآن</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <span class="pill"><span class="dot"></span>عطر رجالي • شحن خلال 24 ساعة</span>
+        <h1 id="hero-title">
+          <span class="brandword gold-text">المختار</span><span class="sep"> — </span>
+          <span class="grad">حضور يسبقك وثبات يدوم</span>
+        </h1>
+        <p class="hero-lead">عطر رجالي متزن يرافقك من صباح العمل حتى سهرة المناسبة، في تغليف فاخر يليق بك وبمن تهديه.</p>
+        <div class="hero-cta">
+          <a href="#order" class="btn btn-gold">
+            اطلب الآن
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </a>
+          <span class="price-tag"><b class="grad">28</b><span>ديناراً</span></span>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="ring"></div><div class="ring r2"></div><div class="glow"></div>
+          <svg class="bottle" viewBox="0 0 200 320">
+            <rect x="74" y="8" width="52" height="56" rx="8" fill="url(#gGold)"/>
+            <rect x="74" y="8" width="52" height="56" rx="8" fill="url(#gShine)"/>
+            <rect x="80" y="20" width="4" height="34" rx="2" fill="#fff" opacity=".28"/>
+            <rect x="86" y="62" width="28" height="18" rx="3" fill="#8F671B"/>
+            <rect x="80" y="76" width="40" height="8" rx="3" fill="url(#gGold)"/>
+            <rect x="30" y="84" width="140" height="222" rx="28" fill="url(#gGlass)" stroke="url(#gGold)" stroke-width="2"/>
+            <rect x="38" y="92" width="22" height="200" rx="11" fill="#fff" opacity=".06"/>
+            <rect x="56" y="150" width="88" height="96" rx="10" fill="none" stroke="url(#gGold)" stroke-width="1.4"/>
+            <path d="M100 166l6 11h-12z" fill="url(#gGold)"/>
+            <text x="100" y="208" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="22" fill="#F5E6C4">المختار</text>
+            <text x="100" y="228" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="8" letter-spacing="2.5" fill="#B8892E">AL-MUKHTAR</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== المميزات ===================== -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">لماذا المختار</span>
+          <h2 id="why-title" class="grad">أربعة أسباب تجعله عطرك اليومي</h2>
+          <p>من رشّة الصباح حتى وصول الطلب إلى بابك.</p>
+        </div>
+        <div class="features">
+          <article class="glass hoverable feature reveal">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></span>
+            <h3>ثبات يدوم طوال اليوم</h3>
+            <p>رشّة الصباح تبقى معك حتى نهاية يومك دون الحاجة لإعادة التعطّر.</p>
+          </article>
+          <article class="glass hoverable feature reveal">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span>
+            <h3>رائحة رجالية متزنة</h3>
+            <p>حضور واضح دون مبالغة، يناسب اجتماع العمل كما يناسب المناسبات.</p>
+          </article>
+          <article class="glass hoverable feature reveal">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zM12 8c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg></span>
+            <h3>تغليف فاخر للإهداء</h3>
+            <p>عبوة أنيقة بتغليف يليق بالهدية، تصلك جاهزة لتقدّمها مباشرة.</p>
+          </article>
+          <article class="glass hoverable feature reveal">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1z"/><path d="M15 9h4l4 4v3h-8z"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></svg></span>
+            <h3>شحن سريع خلال 24 ساعة</h3>
+            <p>اطلب اليوم ويُشحن طلبك خلال 24 ساعة، وادفع عند التسليم.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== طريقة الاستخدام ===================== -->
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">طريقة الاستخدام</span>
+          <h2 id="usage-title" class="grad">ثلاث خطوات لأفضل ثبات</h2>
+          <p>نقاط النبض أدفأ مناطق الجسم، فتنشر الرائحة بهدوء وتحافظ عليها لفترة أطول.</p>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <span class="tl-num gold-text" aria-hidden="true">01</span>
+            <div class="glass hoverable tl-card">
+              <h3>بعد الاستحمام وعلى بشرة جافة</h3>
+              <p>أفضل وقت للاستخدام هو بعد الاستحمام وقبل ارتداء الملابس، فالبشرة النظيفة تحتفظ بالعطر أطول.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-num gold-text" aria-hidden="true">02</span>
+            <div class="glass hoverable tl-card">
+              <h3>رشّة على نقاط النبض</h3>
+              <p>أمسك العبوة على بُعد 10 إلى 15 سم ورشّ مرة واحدة على كل نقطة.</p>
+              <div class="chips"><span class="chip">المعصم</span><span class="chip">جانب الرقبة</span><span class="chip">خلف الأذن</span></div>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-num gold-text" aria-hidden="true">03</span>
+            <div class="glass hoverable tl-card">
+              <h3>اتركه يجف دون فرك</h3>
+              <p>فرك المعصمين يُسرّع تبخّر العطر، فاتركه على البشرة ليثبت. جدّد الرشّة قبل المناسبة المسائية إن أحببت.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== الطلب والسعر ===================== -->
+    <section class="section" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">اطلب الآن</span>
+          <h2 id="order-title" class="grad">اطلب «المختار» وادفع عند الاستلام</h2>
+          <p>املأ بياناتك وسنتواصل معك لتأكيد الطلب.</p>
+        </div>
+
+        <div class="order-grid">
+          <!-- عمود السعر والمزايا -->
+          <aside class="glass price-card reveal" aria-label="السعر والمزايا">
+            <div class="price-box">
+              <small>سعر العبوة</small>
+              <div class="amount"><b class="grad">28</b><span>ديناراً</span></div>
+            </div>
+            <ul class="perks">
+              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1z"/><path d="M15 9h4l4 4v3h-8z"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></svg></i>شحن خلال 24 ساعة</li>
+              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 12.5h.01M18 12.5h.01"/></svg></i>الدفع عند التسليم</li>
+              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg></i>تغليف أنيق جاهز للإهداء</li>
+              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/></svg></i>ثبات يدوم طوال اليوم</li>
+            </ul>
+            <div class="mini">
+              <svg viewBox="0 0 200 320" aria-hidden="true">
+                <rect x="74" y="8" width="52" height="56" rx="8" fill="url(#gGold)"/>
+                <rect x="80" y="76" width="40" height="8" rx="3" fill="url(#gGold)"/>
+                <rect x="30" y="84" width="140" height="222" rx="28" fill="url(#gGlass)" stroke="url(#gGold)" stroke-width="5"/>
+                <rect x="56" y="150" width="88" height="96" rx="10" fill="none" stroke="url(#gGold)" stroke-width="4"/>
+              </svg>
+              <div><b>المختار</b><span>عطر رجالي</span></div>
+            </div>
+          </aside>
+
+          <!-- عمود نموذج الطلب -->
+          <div class="glass form-card reveal">
+            <form id="orderForm" novalidate>
+              <div class="form-head">
+                <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+                <div><h3>بيانات الطلب</h3><p>كل الحقول مطلوبة لإيصال طلبك بسرعة.</p></div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">الاسم الكامل <span class="req">*</span></label>
+                  <div class="control">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                    <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد العلي" required aria-describedby="name-err">
+                  </div>
+                  <span class="error" id="name-err">اكتب اسمك الكامل (3 أحرف على الأقل).</span>
+                </div>
+
+                <div class="field">
+                  <label for="phone">رقم الهاتف <span class="req">*</span></label>
+                  <div class="control">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+                    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" required aria-describedby="phone-hint phone-err">
+                  </div>
+                  <span class="hint" id="phone-hint">سنتصل بك على هذا الرقم لتأكيد الطلب.</span>
+                  <span class="error" id="phone-err">أدخل رقم هاتف صحيحاً (من 9 إلى 15 رقماً).</span>
+                </div>
+
+                <div class="field">
+                  <label for="qty">الكمية <span class="req">*</span></label>
+                  <div class="control qty">
+                    <button type="button" id="qtyPlus" aria-label="زيادة الكمية">+</button>
+                    <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required aria-describedby="qty-err">
+                    <button type="button" id="qtyMinus" aria-label="إنقاص الكمية">−</button>
+                  </div>
+                  <span class="error" id="qty-err">اختر كمية بين 1 و20.</span>
+                </div>
+
+                <div class="field">
+                  <span style="font-weight:700;font-size:.95rem">سعر العبوة</span>
+                  <div class="control unit"><span>«المختار» × 1</span><b>28 ديناراً</b></div>
+                </div>
+
+                <div class="field full">
+                  <label for="address">العنوان <span class="req">*</span></label>
+                  <div class="control ta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <textarea id="address" name="address" autocomplete="street-address" placeholder="المدينة، المنطقة، الشارع، رقم البناية أو أقرب معلم" required aria-describedby="address-err"></textarea>
+                  </div>
+                  <span class="error" id="address-err">اكتب عنواناً واضحاً يكفي للتوصيل.</span>
+                </div>
+
+                <div class="total-row" aria-live="polite">
+                  <div class="lbl">الإجمالي<small id="calcLine">1 × 28 دينار</small></div>
+                  <div class="val"><span id="totalVal" class="grad">28</span> ديناراً</div>
+                </div>
+
+                <div class="submit-row">
+                  <button type="submit" class="btn btn-gold">
+                    تأكيد الطلب
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                  </button>
+                  <span class="note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    لا تدفع شيئاً الآن، الدفع نقداً عند التسليم.
+                  </span>
+                </div>
+              </div>
+            </form>
+
+            <!-- رسالة التأكيد الفورية -->
+            <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+              <div class="success-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <h3 class="grad">تم استلام طلبك بنجاح</h3>
+              <p>شكراً <span id="sName"></span>، سنتواصل معك قريباً على رقمك لتأكيد الطلب، ويُشحن خلال 24 ساعة.</p>
+              <ul class="summary">
+                <li><span>رقم الطلب</span><b id="sRef" dir="ltr"></b></li>
+                <li><span>الهاتف</span><b id="sPhone" dir="ltr"></b></li>
+                <li><span>الكمية</span><b id="sQty"></b></li>
+                <li><span>العنوان</span><b id="sAddr"></b></li>
+                <li class="total"><span>الإجمالي عند التسليم</span><b id="sTotal"></b></li>
+              </ul>
+              <button type="button" class="btn btn-outline" id="newOrder">طلب جديد</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== الأسئلة الشائعة ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">الأسئلة الشائعة</span>
+          <h2 id="faq-title" class="grad">كل ما تحتاج معرفته قبل الطلب</h2>
+        </div>
+        <div class="faq">
+          <div class="glass faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="a1" id="q1">كم سعر عطر «المختار»؟<span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div><p>سعر العبوة 28 ديناراً، ويُحسب الإجمالي تلقائياً في نموذج الطلب حسب الكمية التي تختارها.</p></div></div>
+          </div>
+          <div class="glass faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="a2" id="q2">كم يستغرق الشحن؟<span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div><p>يُشحن طلبك خلال 24 ساعة، وسنتواصل معك على رقم هاتفك لتأكيد الطلب والعنوان قبل الإرسال.</p></div></div>
+          </div>
+          <div class="glass faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="a3" id="q3">ما طريقة الدفع؟<span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div><p>الدفع نقداً عند التسليم، فلا تحتاج لدفع أي مبلغ عند إرسال الطلب.</p></div></div>
+          </div>
+          <div class="glass faq-item reveal">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="a4" id="q4">كم يدوم ثبات العطر؟<span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a" id="a4" role="region" aria-labelledby="q4"><div><p>«المختار» مصمَّم ليدوم معك طوال اليوم. وللحصول على أفضل ثبات، رشّه على نقاط النبض بعد الاستحمام واتركه يجف دون فرك.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== التذييل ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <a href="#top" class="brand" aria-label="العودة للأعلى">
+        <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="brand-name grad">المختار — AL-MUKHTAR</span>
+      </a>
+      <p>جميع الحقوق محفوظة © <span id="year">2026</span> المختار</p>
+    </div>
+  </footer>
+
+  <!-- شريط الطلب للموبايل -->
+  <div class="mobile-bar" id="mobileBar">
+    <div><small>عطر المختار</small><b class="grad">28 ديناراً</b></div>
+    <a href="#order" class="btn btn-gold btn-sm">اطلب الآن</a>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var PRICE = 28;            // سعر العبوة بالدينار
+    var MIN_Q = 1, MAX_Q = 20; // حدود الكمية
+
+    var $ = function (s) { return document.querySelector(s); };
+    var form = $("#orderForm"), success = $("#success");
+    var qty = $("#qty"), minus = $("#qtyMinus"), plus = $("#qtyPlus");
+    var totalVal = $("#totalVal"), calcLine = $("#calcLine");
+    $("#year").textContent = new Date().getFullYear();
+
+    /* ---------- حساب الإجمالي تلقائياً ---------- */
+    function clampQty(v) {
+      v = parseInt(v, 10);
+      if (isNaN(v)) return null;
+      return Math.min(MAX_Q, Math.max(MIN_Q, v));
+    }
+    function updateTotal() {
+      var q = clampQty(qty.value) || MIN_Q;
+      totalVal.textContent = q * PRICE;
+      calcLine.textContent = q + " × " + PRICE + " دينار";
+      minus.disabled = q <= MIN_Q;
+      plus.disabled = q >= MAX_Q;
+      var v = totalVal.parentNode;
+      v.classList.remove("bump"); void v.offsetWidth; v.classList.add("bump");
+      setTimeout(function () { v.classList.remove("bump"); }, 250);
+    }
+    minus.addEventListener("click", function () { qty.value = Math.max(MIN_Q, (clampQty(qty.value) || 1) - 1); updateTotal(); setErr(qty, false); });
+    plus.addEventListener("click", function () { qty.value = Math.min(MAX_Q, (clampQty(qty.value) || 0) + 1); updateTotal(); setErr(qty, false); });
+    qty.addEventListener("input", updateTotal);
+    qty.addEventListener("blur", function () { qty.value = clampQty(qty.value) || MIN_Q; updateTotal(); });
+    updateTotal();
+
+    /* ---------- التحقق من الحقول ---------- */
+    function toLatinDigits(s) {
+      return s.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+              .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
+    }
+    var rules = {
+      name: function (v) { return v.trim().length >= 3; },
+      phone: function (v) { var d = toLatinDigits(v).replace(/\D/g, ""); return d.length >= 9 && d.length <= 15; },
+      qty: function (v) { var n = parseInt(v, 10); return !isNaN(n) && n >= MIN_Q && n <= MAX_Q; },
+      address: function (v) { return v.trim().length >= 8; }
+    };
+    function setErr(el, bad) {
+      el.closest(".field").classList.toggle("invalid", bad);
+      el.setAttribute("aria-invalid", bad ? "true" : "false");
+    }
+    ["name", "phone", "address"].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener("input", function () { if (el.closest(".field").classList.contains("invalid")) setErr(el, !rules[id](el.value)); });
+      el.addEventListener("blur", function () { if (el.value) setErr(el, !rules[id](el.value)); });
+    });
+
+    /* ---------- الإرسال ورسالة التأكيد (بدون خادم) ---------- */
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      Object.keys(rules).forEach(function (id) {
+        var el = document.getElementById(id), bad = !rules[id](el.value);
+        setErr(el, bad);
+        if (bad && !firstBad) firstBad = el;
+      });
+      if (firstBad) { firstBad.focus(); return; }
+
+      var q = clampQty(qty.value);
+      var order = {
+        ref: "MK-" + Date.now().toString(36).toUpperCase().slice(-6),
+        name: $("#name").value.trim(),
+        phone: toLatinDigits($("#phone").value.trim()),
+        qty: q,
+        address: $("#address").value.trim(),
+        total: q * PRICE,
+        createdAt: new Date().toISOString()
+      };
+
+      /* ملاحظة: لا يوجد خادم، لذلك لا يصل الطلب لأي جهة حالياً.
+         لاستقبال الطلبات فعلياً اربط هذا الجزء بـ Google Sheets أو Formspree أو واتساب. */
+      try {
+        var list = JSON.parse(localStorage.getItem("almukhtar_orders") || "[]");
+        list.push(order);
+        localStorage.setItem("almukhtar_orders", JSON.stringify(list));
+      } catch (err) { /* التخزين غير متاح */ }
+
+      var units = q === 1 ? "عبوة واحدة" : q === 2 ? "عبوتان" : q <= 10 ? q + " عبوات" : q + " عبوة";
+      $("#sName").textContent = order.name.split(/\s+/)[0];
+      $("#sRef").textContent = order.ref;
+      $("#sPhone").textContent = order.phone;
+      $("#sQty").textContent = units;
+      $("#sAddr").textContent = order.address;
+      $("#sTotal").textContent = order.total + " ديناراً";
+
+      form.style.display = "none";
+      success.classList.add("show");
+      success.focus({ preventScroll: true });
+      $("#order").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("#newOrder").addEventListener("click", function () {
+      form.reset(); qty.value = 1; updateTotal();
+      ["name", "phone", "qty", "address"].forEach(function (id) { setErr(document.getElementById(id), false); });
+      success.classList.remove("show"); form.style.display = "";
+      $("#name").focus();
+    });
+
+    /* ---------- الأسئلة الشائعة (Accordion) ---------- */
+    document.querySelectorAll(".faq-item").forEach(function (item) {
+      var btn = item.querySelector(".faq-q");
+      btn.addEventListener("click", function () {
+        var open = !item.classList.contains("is-open");
+        document.querySelectorAll(".faq-item.is-open").forEach(function (o) {
+          if (o !== item) { o.classList.remove("is-open"); o.querySelector(".faq-q").setAttribute("aria-expanded", "false"); }
+        });
+        item.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+
+    /* ---------- الشريط العلوي، الرابط النشط، وشريط الموبايل ---------- */
+    var header = $("#header"), bar = $("#mobileBar"), orderSec = $("#order");
+    function onScroll() {
+      header.classList.toggle("scrolled", window.scrollY > 10);
+      var r = orderSec.getBoundingClientRect();
+      var inOrder = r.top < window.innerHeight * 0.7 && r.bottom > window.innerHeight * 0.2;
+      bar.classList.toggle("show", window.scrollY > 520 && !inOrder);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    var links = document.querySelectorAll("[data-spy]");
+    if (typeof window.IntersectionObserver === "function") {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      ["why", "usage", "order", "faq"].forEach(function (id) { spy.observe(document.getElementById(id)); });
+
+      var rev = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach(function (el) { rev.observe(el); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+    }
+  })();
+  </script>
+</body>
+</html>
